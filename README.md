@@ -1,7 +1,7 @@
 # TrackB Replay Obstruction Correspondence
 
 This package supplies the missing one-way correspondence layer between the
-locally tagged v0.1.0 native TrackB replay checker and the locally tagged
+publicly tagged v0.1.0 native TrackB replay checker and the publicly tagged
 v0.1.0 replay-obstruction formal core.
 
 Its primary typed theorem is:
@@ -58,18 +58,14 @@ It is not an independent evaluator.
 
 ## Exact dependencies
 
-This local release uses the three-repository sibling layout:
+The Lake requirements use the public repositories:
 
-```text
-parent/
-  trackb-lean-replay-checker/
-  replay-obstruction-formal-core/
-  trackb-replay-obstruction-correspondence/
-```
+- `https://github.com/Bome2017/trackb-lean-replay-checker.git`;
+- `https://github.com/Bome2017/replay-obstruction-formal-core.git`.
 
-The Lake requirements use sibling Git URLs relative to the package root and
-pin full commits, not mutable branches or tags. The exact tag-to-commit maps,
-trees, and source hashes are in `DEPENDENCY_IDENTITY.json`.
+Each requirement pins a full commit, not a mutable branch or tag. The public
+v0.1.0 tags, annotated tag objects, peeled commits, trees, and source hashes
+are recorded in `DEPENDENCY_IDENTITY.json`.
 
 The root fixes Lean at `v4.30.0-rc2`, matching the formal core's Mathlib
 closure. The checker v0.1.0 source was separately compiled under that
@@ -78,9 +74,12 @@ prevents Lake from silently selecting the checker's newer v4.32.1 toolchain.
 
 ## Build and run
 
-From this directory, with both exact sibling repositories present:
+From a standalone clone:
 
 ```sh
+git clone \
+  https://github.com/Bome2017/trackb-replay-obstruction-correspondence.git
+cd trackb-replay-obstruction-correspondence
 lake update
 lake build
 lake exe trackb-correspondence-check \
@@ -93,7 +92,8 @@ boundary begins at the pure text strings and returned `AcceptedNativePair`;
 filesystem reads and the executable's exit code remain ordinary trusted
 runtime code.
 
-Run the fail-closed gate from a clean sibling-bundle clone with:
+Run the fail-closed release gate from a clean public clone with no `.lake`
+directory:
 
 ```sh
 python3 scripts/verify_release.py --bootstrap \
@@ -102,3 +102,18 @@ python3 scripts/verify_release.py --bootstrap \
 
 The receipt path must remain outside the repository. Read
 `VALIDATION_REPORT.md` and `CLAIM_BOUNDARIES.md` before citing the result.
+
+The immutable GitHub release publishes a top-level `RELEASE_MANIFEST.json`,
+the external validation receipt, `SHA256SUMS`, and deterministic source
+archives for all three exact trees. The release manifest plus annotated tag
+binds the three repositories as one bounded release set without merging their
+roles or histories.
+
+After the release-grade receipt exists, build those assets outside the
+repository with:
+
+```sh
+python3 scripts/build_release_assets.py \
+  --receipt /external/path/validation-receipt.json \
+  --output-dir /external/new-empty-release-directory
+```

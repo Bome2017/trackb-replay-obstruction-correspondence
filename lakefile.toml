@@ -1,5 +1,5 @@
 name = "trackb_replay_obstruction_correspondence"
-version = "0.1.0"
+version = "0.1.1"
 defaultTargets = [
   "Correspondence",
   "CorrespondenceExamples",
@@ -23,10 +23,10 @@ root = "Main"
 
 [[require]]
 name = "trackb_lean_replay_checker"
-git = "../trackb-lean-replay-checker"
+git = "https://github.com/Bome2017/trackb-lean-replay-checker.git"
 rev = "e4902a09f0f59447225555cf97b9c244631e9cb8"
 
 [[require]]
 name = "replay_obstruction_formal_core"
-git = "../replay-obstruction-formal-core"
+git = "https://github.com/Bome2017/replay-obstruction-formal-core.git"
 rev = "f9e481fd699ff6f9e8bdbb50b50031e004468c53"

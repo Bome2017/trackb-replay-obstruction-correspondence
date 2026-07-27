@@ -1,7 +1,7 @@
 {"version": "1.2.0",
  "packagesDir": ".lake/packages",
  "packages":
- [{"url": "../replay-obstruction-formal-core",
+ [{"url": "https://github.com/Bome2017/replay-obstruction-formal-core.git",
    "type": "git",
    "subDir": null,
    "scope": "",
@@ -11,7 +11,7 @@
    "inputRev": "f9e481fd699ff6f9e8bdbb50b50031e004468c53",
    "inherited": false,
    "configFile": "lakefile.toml"},
-  {"url": "../trackb-lean-replay-checker",
+  {"url": "https://github.com/Bome2017/trackb-lean-replay-checker.git",
    "type": "git",
    "subDir": null,
    "scope": "",

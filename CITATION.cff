@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this checker-to-formal-core correspondence, cite this release."
+title: "TrackB Replay Obstruction Correspondence"
+type: software
+authors:
+  - family-names: "Mehat"
+    given-names: "Sanjit Singh"
+version: 0.1.1
+date-released: 2026-07-27
+repository-code: "https://github.com/Bome2017/trackb-replay-obstruction-correspondence"
+url: "https://github.com/Bome2017/trackb-replay-obstruction-correspondence/releases/tag/v0.1.1"
+license: Apache-2.0

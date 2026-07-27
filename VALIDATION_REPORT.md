@@ -51,14 +51,30 @@ The release-documentation commit after that code-tree validation:
   receipt-location, and nonmutation checks.
 
 Those changes do not alter a theorem body or executable checker behavior. The
-final locally tagged tree is nevertheless required to pass the same verifier
-again from an absent `.lake` directory. That final receipt is kept outside
-the repository to avoid a self-referential receipt commit and is identified
-in the annotated local release tag.
+final v0.1.0 tree was nevertheless required to pass the same verifier again
+from an absent `.lake` directory. That final receipt is kept outside the Git
+tree to avoid a self-referential receipt commit, is identified in the
+annotated v0.1.0 tag, and is published with that GitHub release.
 
-## Boundary
+## Public standalone release gate
 
-This report is clean-build evidence for this three-repository sibling bundle.
-It is not proof that a standalone one-repository clone can resolve the two
-local dependencies without their sibling repositories or future stable
-remote URLs.
+The v0.1.1 distribution change does not alter a theorem body. It replaces the
+two relative dependency locations with public GitHub URLs while retaining the
+same full dependency commits.
+
+The public release is gated from a fresh clone containing no sibling
+repositories and no `.lake` directory. The hardened verifier must:
+
+- resolve both public repositories at their exact pinned commits;
+- verify the public annotated tag objects and peeled commits;
+- reject package symlinks, Git alternates, and package-root escapes;
+- preserve resolved dependency identities before and after the build;
+- complete the 1,024-job warning-failing build and all existing proof,
+  fixture, axiom, and hygiene checks; and
+- write its final machine receipt outside the clone.
+
+The external receipt and top-level release manifest are published as immutable
+GitHub release assets. Their SHA-256 values are recorded in the annotated
+v0.1.1 tag. The historical sibling-bundle receipt remains immutable evidence
+for the earlier v0.1.0 code tree; it is not substituted for the standalone
+public-clone receipt.

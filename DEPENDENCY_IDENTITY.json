@@ -1,13 +1,14 @@
 {
   "schema_version": "1",
   "package": "trackb-replay-obstruction-correspondence",
-  "package_version": "0.1.0",
+  "package_version": "0.1.1",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "fixed_toolchain": true,
-  "dependency_layout": "relative sibling Git repositories",
+  "dependency_layout": "public commit-pinned Git repositories",
   "dependencies": [
     {
       "name": "trackb_lean_replay_checker",
+      "git_url": "https://github.com/Bome2017/trackb-lean-replay-checker.git",
       "release_tag": "v0.1.0",
       "tag_object": "f6de933a347cff5c59ac4b01d672d49bf56e7dd9",
       "commit": "e4902a09f0f59447225555cf97b9c244631e9cb8",
@@ -18,6 +19,7 @@
     },
     {
       "name": "replay_obstruction_formal_core",
+      "git_url": "https://github.com/Bome2017/replay-obstruction-formal-core.git",
       "release_tag": "v0.1.0",
       "tag_object": "f480410a1e2d868f31e2fcae3fab29d5ffa9cff1",
       "commit": "f9e481fd699ff6f9e8bdbb50b50031e004468c53",

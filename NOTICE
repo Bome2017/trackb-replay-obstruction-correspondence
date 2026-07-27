@@ -4,6 +4,6 @@ Copyright 2026 Sanjit Singh Mehat
 This package was developed by Sanjit Singh Mehat with substantial
 LLM-assisted implementation, proof exploration, testing, and review.
 
-It imports, without merging histories, the separately locally tagged v0.1.0
+It imports, without merging histories, the separately publicly tagged v0.1.0
 trackb-lean-replay-checker and replay-obstruction-formal-core packages.
 See THIRD_PARTY_NOTICES.md and RIGHTS_AND_PROVENANCE.md.
