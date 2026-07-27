@@ -8,8 +8,8 @@ with implementation, Lean proof search, compilation experiments, testing,
 and editorial review.
 
 The authored files in this repository are released under Apache-2.0. The
-package imports two separately released Apache-2.0 projects owned by the same
-author:
+package imports two separately locally tagged v0.1.0 Apache-2.0 projects owned
+by the same author:
 
 - `trackb-lean-replay-checker` at commit
   `e4902a09f0f59447225555cf97b9c244631e9cb8`;

@@ -95,7 +95,7 @@ structure EmbeddedCounterexample
         workflow.forbidden = true
 
 /--
-The released checker's proposition structurally yields a formal-core replay
+The pinned checker's proposition structurally yields a formal-core replay
 witness, a retained at-most-bound fact, and a forbidden observation position.
 -/
 def validCounterexample_embeds

@@ -1,8 +1,8 @@
 # TrackB Replay Obstruction Correspondence
 
 This package supplies the missing one-way correspondence layer between the
-released native TrackB replay checker and the released replay-obstruction
-formal core.
+locally tagged v0.1.0 native TrackB replay checker and the locally tagged
+v0.1.0 replay-obstruction formal core.
 
 Its primary typed theorem is:
 
@@ -31,7 +31,7 @@ maximum-prefix construction.
 
 ```text
 native workflow/result JSON text
-  -> released Lean decoders
+  -> pinned Lean decoders
   -> TrackBReplay.check = true
   -> TrackBReplay.ValidCounterexample
   -> mapped formal-core ValidatedTrace
@@ -93,4 +93,12 @@ boundary begins at the pure text strings and returned `AcceptedNativePair`;
 filesystem reads and the executable's exit code remain ordinary trusted
 runtime code.
 
-Read `CLAIM_BOUNDARIES.md` before citing the result.
+Run the fail-closed gate from a clean sibling-bundle clone with:
+
+```sh
+python3 scripts/verify_release.py --bootstrap \
+  --receipt /an/external/path/verification-receipt.json
+```
+
+The receipt path must remain outside the repository. Read
+`VALIDATION_REPORT.md` and `CLAIM_BOUNDARIES.md` before citing the result.

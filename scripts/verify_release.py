@@ -13,12 +13,14 @@ import platform
 import re
 import subprocess
 import sys
-import tomllib
 from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
+EXPECTED_LAKEFILE_SHA256 = (
+    "568e49f5bc9240be07461c1dfd49f5570b99e333badac26c0959453e69c10383"
+)
 EXPECTED_DIRECT = {
     "trackb_lean_replay_checker": {
         "directory": "trackb-lean-replay-checker",
@@ -62,6 +64,13 @@ EXPECTED_FIXTURES = {
     "fixtures/unsafe_result.json":
         "0116aff2451b8a9af31704f13232c6ea6409f2fe1df8f3ff1fd625bc55599807",
 }
+EXPECTED_CODE_RECEIPT = {
+    "path": "validation/CODE_TREE_VALIDATION_ed20ff4.json",
+    "sha256":
+        "d0a26cd651aabf872e48ea1fe019672725239e4ca6cbd4cd60a17e6a44b97513",
+    "commit": "ed20ff42a0818c11d720eba7a84729cf7278c532",
+    "tree": "92e9861ff962cfbbe31372a4cdf13af1eb85fc38",
+}
 EXPECTED_LEAN_FILES = {
     "Correspondence.lean",
     "Correspondence/NativeAcceptance.lean",
@@ -72,12 +81,6 @@ EXPECTED_LEAN_FILES = {
     "CorrespondenceExamples.lean",
     "Main.lean",
 }
-EXPECTED_DEFAULT_TARGETS = [
-    "Correspondence",
-    "CorrespondenceExamples",
-    "CorrespondenceAxiomAudit",
-    "trackb-correspondence-check",
-]
 EXPECTED_AXIOM_THEOREMS = {
     "TrackBReplayObstruction.traceTail_validTrace",
     "TrackBReplayObstruction.forbidden_position_yields_prefix_depth_gap",
@@ -181,36 +184,13 @@ def verify_toolchain_and_manifest() -> dict[str, str]:
     lakefile = (ROOT / "lakefile.toml").read_text(
         encoding="utf-8"
     )
-    lake_configuration = tomllib.loads(lakefile)
+    lakefile_hash = sha256(ROOT / "lakefile.toml")
+    if lakefile_hash != EXPECTED_LAKEFILE_SHA256:
+        raise VerificationError(
+            "lakefile bytes differ from the audited configuration"
+        )
     if "fixedToolchain = true" not in lakefile:
         raise VerificationError("fixedToolchain = true is missing")
-    if lake_configuration.get("fixedToolchain") is not True:
-        raise VerificationError(
-            "Lake configuration did not parse fixedToolchain=true"
-        )
-    if (
-        lake_configuration.get("defaultTargets")
-        != EXPECTED_DEFAULT_TARGETS
-    ):
-        raise VerificationError("default target set differs")
-    configured_requirements = {
-        requirement["name"]: requirement
-        for requirement in lake_configuration.get("require", [])
-    }
-    if set(configured_requirements) != set(EXPECTED_DIRECT):
-        raise VerificationError(
-            "lakefile direct dependency set differs"
-        )
-    for name, identity in EXPECTED_DIRECT.items():
-        requirement = configured_requirements[name]
-        if requirement.get("git") != identity["manifest_url"]:
-            raise VerificationError(
-                f"lakefile URL mismatch for {name}"
-            )
-        if requirement.get("rev") != identity["commit"]:
-            raise VerificationError(
-                f"lakefile revision mismatch for {name}"
-            )
     manifest = json.loads(
         (ROOT / "lake-manifest.json").read_text(encoding="utf-8")
     )
@@ -248,7 +228,7 @@ def verify_toolchain_and_manifest() -> dict[str, str]:
             )
     return {
         "lean_toolchain": toolchain,
-        "lakefile_sha256": sha256(ROOT / "lakefile.toml"),
+        "lakefile_sha256": lakefile_hash,
         "lake_manifest_sha256":
             sha256(ROOT / "lake-manifest.json"),
     }
@@ -322,6 +302,7 @@ def verify_json_and_fixtures() -> dict[str, str]:
         "fixtures/rejected_transition_result.json",
         "fixtures/zero_action_workflow.json",
         "fixtures/zero_action_result.json",
+        EXPECTED_CODE_RECEIPT["path"],
     ]:
         json.loads((ROOT / relative).read_text(encoding="utf-8"))
     observed = {
@@ -331,6 +312,22 @@ def verify_json_and_fixtures() -> dict[str, str]:
     if observed != EXPECTED_FIXTURES:
         raise VerificationError(
             "public fixture bytes differ from the pinned checker fixtures"
+        )
+    receipt_path = ROOT / EXPECTED_CODE_RECEIPT["path"]
+    if sha256(receipt_path) != EXPECTED_CODE_RECEIPT["sha256"]:
+        raise VerificationError(
+            "historical code-tree receipt hash differs"
+        )
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    if (
+        receipt.get("result") != "PASS"
+        or receipt.get("package_commit")
+        != EXPECTED_CODE_RECEIPT["commit"]
+        or receipt.get("package_tree")
+        != EXPECTED_CODE_RECEIPT["tree"]
+    ):
+        raise VerificationError(
+            "historical code-tree receipt identity differs"
         )
     return observed
 

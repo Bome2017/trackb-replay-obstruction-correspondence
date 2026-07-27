@@ -14,7 +14,7 @@ open TrackBReplay
 
 /--
 An indexed certificate binding two supplied native JSON texts to the exact
-typed objects accepted by the released checker.
+typed objects accepted by the pinned checker.
 
 Parsing success alone does not imply well-formedness. The `accepted` field is
 what supplies `ValidCounterexample` through `TrackBReplay.check_sound`.
@@ -87,7 +87,9 @@ theorem AcceptedNativePair.refutesSafeObservationBisimulation
 
 /--
 Primary native-text theorem: any certificate returned by the pure native-text
-admission function carries the formal-core prefix-depth gap.
+admission function carries the formal-core prefix-depth gap. The return
+equality records the operational provenance; semantic soundness comes from
+the proof-carrying `pair.accepted` field.
 -/
 theorem accepted_native_texts_yield_prefix_depth_gap
     {workflowText resultText : String}

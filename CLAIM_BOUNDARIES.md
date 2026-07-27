@@ -18,11 +18,12 @@ For the exact checker and formal-core source identities recorded in
    observation directly refutes
    `InitiallyCoveredBisimulation (trackBProcess workflow) (safeVerifier workflow)`.
 7. An indexed `AcceptedNativePair` binds the typed objects and proof to the
-   two supplied JSON text strings decoded by the released checker parser.
+   two supplied JSON text strings decoded by the pinned checker parser.
 
 The public fixture has a nonempty forbidden conjunction and exercises the
-native text parser, Boolean checker, trace extraction, and compiled theorem
-surface.
+native text parser and Boolean checker. The universal trace-extraction and
+gap declarations are separately compiled and axiom-audited; the fixture does
+not execute erased proof terms.
 
 ## Exact model boundary
 
@@ -37,6 +38,8 @@ surface.
   observation is always false.
 - The configured bound is retained in `EmbeddedCounterexample`; it is not a
   field of the formal core's `TraceStructure`.
+- The `PrefixDepthGap` conclusion alone neither retains nor recovers the bound
+  or action labels. Those facts remain at the bridge-witness layer.
 
 ## What is not proved
 
@@ -56,17 +59,17 @@ This package does not prove:
 
 ## Native parser qualifications
 
-The released parser checks required fields and primitive field types, while
+The pinned parser checks required fields and primitive field types, while
 `TrackBReplay.check` establishes semantic well-formedness. Parser success
 alone is not a well-formedness theorem.
 
-The released parser ignores unknown object fields. Lean's JSON object
+The pinned parser ignores unknown object fields. Lean's JSON object
 representation also normalizes key ordering and resolves duplicate keys
 before the package decoder sees them. This package therefore says
-"accepted by the released native parser and checker," not "strict-schema
+"accepted by the pinned native parser and checker," not "strict-schema
 JSON."
 
-The released checker permits an empty `forbidden.all`; under its conjunction
+The pinned checker permits an empty `forbidden.all`; under its conjunction
 semantics that condition holds vacuously. The universal theorem preserves
 that exact behavior. The public regression fixture uses a nonempty forbidden
 condition so the demonstration itself does not rely on that edge case.
