@@ -1,0 +1,32 @@
+name = "trackb_replay_obstruction_correspondence"
+version = "0.1.0"
+defaultTargets = [
+  "Correspondence",
+  "CorrespondenceExamples",
+  "CorrespondenceAxiomAudit",
+  "trackb-correspondence-check"
+]
+fixedToolchain = true
+
+[[lean_lib]]
+name = "Correspondence"
+
+[[lean_lib]]
+name = "CorrespondenceExamples"
+
+[[lean_lib]]
+name = "CorrespondenceAxiomAudit"
+
+[[lean_exe]]
+name = "trackb-correspondence-check"
+root = "Main"
+
+[[require]]
+name = "trackb_lean_replay_checker"
+git = "../trackb-lean-replay-checker"
+rev = "e4902a09f0f59447225555cf97b9c244631e9cb8"
+
+[[require]]
+name = "replay_obstruction_formal_core"
+git = "../replay-obstruction-formal-core"
+rev = "f9e481fd699ff6f9e8bdbb50b50031e004468c53"

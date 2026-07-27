@@ -1,0 +1,14 @@
+/-
+SPDX-FileCopyrightText: 2026 Sanjit Singh Mehat
+SPDX-License-Identifier: Apache-2.0
+-/
+
+import Correspondence.NativeAcceptance
+
+#print axioms TrackBReplayObstruction.traceTail_validTrace
+#print axioms TrackBReplayObstruction.forbidden_position_yields_prefix_depth_gap
+#print axioms TrackBReplayObstruction.checker_acceptance_yields_prefix_depth_gap
+#print axioms TrackBReplayObstruction.checker_acceptance_refutes_safe_observation_bisimulation
+#print axioms TrackBReplayObstruction.AcceptedNativePair.refutesSafeObservationBisimulation
+#print axioms TrackBReplayObstruction.accepted_native_texts_yield_prefix_depth_gap
+#print axioms TrackBReplayObstruction.accepted_native_texts_refute_safe_observation_bisimulation

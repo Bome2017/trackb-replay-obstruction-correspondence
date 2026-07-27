@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "package": "trackb-replay-obstruction-correspondence",
+  "package_version": "0.1.0",
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "fixed_toolchain": true,
+  "dependency_layout": "relative sibling Git repositories",
+  "dependencies": [
+    {
+      "name": "trackb_lean_replay_checker",
+      "release_tag": "v0.1.0",
+      "tag_object": "f6de933a347cff5c59ac4b01d672d49bf56e7dd9",
+      "commit": "e4902a09f0f59447225555cf97b9c244631e9cb8",
+      "tree": "3f7437318985ac231019d4e3cf61ed04f4bcfed4",
+      "module": "TrackBReplay.lean",
+      "module_sha256": "0dd6be8787ff1b0ca7ab5421927aebd26655dac5058589c0e4684e3d550f0347",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "replay_obstruction_formal_core",
+      "release_tag": "v0.1.0",
+      "tag_object": "f480410a1e2d868f31e2fcae3fab29d5ffa9cff1",
+      "commit": "f9e481fd699ff6f9e8bdbb50b50031e004468c53",
+      "tree": "b6ac029b12426ca5741a48b726f664b874ea0afc",
+      "module": "ReplayCore.lean",
+      "module_sha256": "7335d928ea286415d12d7a48fb763bc8302864c9455019e90c22a274995da54f",
+      "manifest_sha256": "56b42167d5013f15592e4f9c4fdc58f51c91be12d161934b77c76413f0f74ade",
+      "license": "Apache-2.0"
+    }
+  ],
+  "fixture_provenance": {
+    "source": "trackb_lean_replay_checker v0.1.0",
+    "unsafe_workflow_sha256": "1bb9e7531b988b7932c81ce8f77c7c7326809d9167183994a0b4041fd1427b5f",
+    "unsafe_result_sha256": "0116aff2451b8a9af31704f13232c6ea6409f2fe1df8f3ff1fd625bc55599807"
+  }
+}

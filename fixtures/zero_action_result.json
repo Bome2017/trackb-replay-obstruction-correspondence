@@ -1,0 +1,24 @@
+{
+  "workflow": "initially_forbidden",
+  "schema_version": "0.1",
+  "bound": 0,
+  "status": "UNSAFE",
+  "violation": {
+    "condition": {
+      "dangerous": true
+    },
+    "first_bad_step": 0
+  },
+  "trace": [
+    {
+      "step": 0,
+      "action": null,
+      "state_before": null,
+      "state_delta": {},
+      "state_after": {
+        "dangerous": true
+      }
+    }
+  ],
+  "claim_boundary": "UNSAFE means a bad replay exists within the configured bound and model assumptions. SAFE_WITHIN_BOUND does not prove global safety."
+}
